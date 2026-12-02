@@ -1,11 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title><data:blog.pageTitle/></title>
-  <b:skin><![CDATA[
+  <title>مترجم المانجو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800&family=Changa:wght@600;700&family=Lalezar&family=Readex+Pro:wght@500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
     :root {
       --bg: #0f1117;
       --panel: #171a23;
@@ -43,6 +47,7 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
+      background: var(--bg);
     }
 
     .topbar {
@@ -64,6 +69,7 @@
       font-weight: 800;
       font-size: 0.9rem;
       white-space: nowrap;
+      color: var(--text);
     }
 
     .top-actions {
@@ -101,16 +107,19 @@
     button.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: none;
+      color: #ffffff;
     }
 
     button.success {
       background: var(--success);
       border: none;
+      color: #ffffff;
     }
 
     button.danger {
       background: var(--danger);
       border: none;
+      color: #ffffff;
     }
 
     button.active-toggle {
@@ -148,6 +157,7 @@
     .empty-state h2 {
       margin: 0;
       font-size: 1.05rem;
+      color: var(--text);
     }
 
     .empty-state p {
@@ -230,6 +240,7 @@
       font-weight: 700;
       min-width: 64px;
       text-align: center;
+      color: var(--text);
     }
 
     .drawer {
@@ -260,6 +271,7 @@
       justify-content: space-between;
       font-weight: 800;
       font-size: 0.92rem;
+      color: var(--text);
     }
 
     .row {
@@ -341,787 +353,764 @@
     input[type="file"] {
       display: none;
     }
-  ]]></b:skin>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Cairo:wght@500;700;800&amp;family=Changa:wght@600;700&amp;family=Lalezar&amp;family=Readex+Pro:wght@500;700&amp;family=Tajawal:wght@500;700;800&amp;display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </style>
 </head>
 <body>
-  <b:section id='main_section' showaddelement='yes'>
-    <b:widget id='HTML1' locked='false' title='Manga Studio' type='HTML' version='1'>
-      <b:includable id='main'>
-        <div class="app">
-          <header class="topbar">
-            <div class="brand">
-              <span>🎌</span>
-              <span>مترجم المانجو</span>
-            </div>
-            <div class="top-actions">
-              <button class="primary" id="btnOpenPdf">📄 ملف PDF</button>
-              <button id="btnToggleDrawer">⚙️ أدوات</button>
-              <button class="success" id="btnExportPdf">⬇️ PDF</button>
-            </div>
-          </header>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span>🎌</span>
+        <span>مترجم المانجو</span>
+      </div>
+      <div class="top-actions">
+        <button class="primary" id="btnOpenPdf">📄 ملف PDF</button>
+        <button id="btnToggleDrawer">⚙️ أدوات</button>
+        <button class="success" id="btnExportPdf">⬇️ PDF</button>
+      </div>
+    </header>
 
-          <div class="status-toast" id="toast"></div>
+    <div class="status-toast" id="toast"></div>
 
-          <main class="viewport" id="viewport">
-            <div class="empty-state" id="emptyState">
-              <h2>ترجمة واستبدال نصوص المانجو تلقائياً</h2>
-              <p>ارفع ملف PDF للمانجو، وسيقوم البرنامج بعرض الصفحات بخفة على الجوال، وترجمة النصوص وتعديل الصور تلقائياً مع إمكانية التعديل اليدوي.</p>
-              <button class="primary" id="btnEmptyOpen">اختيار ملف PDF</button>
-              <button id="btnDemo">تجربة صفحة تجريبية</button>
-            </div>
+    <main class="viewport" id="viewport">
+      <div class="empty-state" id="emptyState">
+        <h2>ترجمة واستبدال نصوص المانجو تلقائياً</h2>
+        <p>ارفع ملف PDF للمانجو، وسيقوم البرنامج بعرض الصفحات بخفة على الجوال، وترجمة النصوص وتعديل الصور تلقائياً مع إمكانية التعديل اليدوي.</p>
+        <button class="primary" id="btnEmptyOpen">اختيار ملف PDF</button>
+        <button id="btnDemo">تجربة صفحة تجريبية</button>
+      </div>
 
-            <div class="stage-wrap" id="stageWrap" style="display:none;">
-              <canvas id="mainCanvas"></canvas>
-              <div id="overlaysLayer"></div>
-            </div>
-          </main>
+      <div class="stage-wrap" id="stageWrap" style="display:none;">
+        <canvas id="mainCanvas"></canvas>
+        <div id="overlaysLayer"></div>
+      </div>
+    </main>
 
-          <section class="drawer" id="drawer">
-            <div class="drawer-header">
-              <span>أدوات الترجمة والتحرير</span>
-              <button id="btnCloseDrawer">✕</button>
-            </div>
+    <section class="drawer" id="drawer">
+      <div class="drawer-header">
+        <span>أدوات الترجمة والتحرير</span>
+        <button id="btnCloseDrawer">✕</button>
+      </div>
 
-            <div class="progress-bar" id="progressBar">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
 
-            <div class="row">
-              <button class="primary" style="flex:1;" id="btnTranslatePage">✨ ترجمة وتعديل الصفحة</button>
-              <button id="btnAddBubble">＋ فقاعة</button>
-              <button id="btnExportPng">🖼️ PNG</button>
-            </div>
+      <div class="row">
+        <button class="primary" style="flex:1;" id="btnTranslatePage">✨ ترجمة وتعديل الصفحة</button>
+        <button id="btnAddBubble">＋ فقاعة</button>
+        <button id="btnExportPng">🖼️ PNG</button>
+      </div>
 
-            <div class="row">
-              <div class="field">
-                <label>من صفحة</label>
-                <input type="number" id="rangeStart" min="1" value="1" />
-              </div>
-              <div class="field">
-                <label>إلى صفحة</label>
-                <input type="number" id="rangeEnd" min="1" value="1" />
-              </div>
-              <div class="field" style="justify-content:flex-end;">
-                <label>&#160;</label>
-                <button id="btnBatchTranslate">ترجمة النطاق</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>مفتاح Gemini API (يُحفظ محلياً في متصفحك فقط)</label>
-              <div class="row">
-                <input type="password" id="apiKeyInput" placeholder="AIza..." style="flex:1;" />
-                <button id="btnSaveKey">حفظ</button>
-              </div>
-            </div>
-
-            <div class="row">
-              <div class="field">
-                <label>الخط العربي</label>
-                <select id="fontSelect">
-                  <option value="Cairo">Cairo</option>
-                  <option value="Tajawal">Tajawal</option>
-                  <option value="Changa">Changa</option>
-                  <option value="Lalezar">Lalezar</option>
-                  <option value="Amiri">Amiri</option>
-                  <option value="Readex Pro">Readex Pro</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>حجم الخط</label>
-                <input type="number" id="fontSizeInput" min="10" max="64" value="18" />
-              </div>
-            </div>
-
-            <div id="bubbleEditor" style="display:none; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:8px;">
-              <div class="field">
-                <label>نص الفقاعة المحددة</label>
-                <textarea id="bubbleTextInput" placeholder="اكتب الترجمة العربية هنا..."></textarea>
-              </div>
-              <div class="row">
-                <button id="btnAutoCleanBubble">🧹 تنظيف تلقائي</button>
-                <button class="danger" id="btnDeleteBubble">حذف الفقاعة</button>
-              </div>
-            </div>
-          </section>
-
-          <footer class="bottombar">
-            <div class="nav-group">
-              <button id="btnPrev">◀</button>
-              <div class="page-badge" id="pageIndicator">0 / 0</div>
-              <button id="btnNext">▶</button>
-            </div>
-            <div class="nav-group">
-              <button id="btnZoomOut">－</button>
-              <button id="btnZoomIn">＋</button>
-              <button id="btnOrig">الأصل</button>
-            </div>
-          </footer>
-
-          <input type="file" id="pdfInput" accept="application/pdf" />
+      <div class="row">
+        <div class="field">
+          <label>من صفحة</label>
+          <input type="number" id="rangeStart" min="1" value="1" />
         </div>
+        <div class="field">
+          <label>إلى صفحة</label>
+          <input type="number" id="rangeEnd" min="1" value="1" />
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <label>&nbsp;</label>
+          <button id="btnBatchTranslate">ترجمة النطاق</button>
+        </div>
+      </div>
 
-        <script>
-        //<![CDATA[
-          pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      <div class="field">
+        <label>مفتاح Gemini API (يُحفظ محلياً في متصفحك فقط)</label>
+        <div class="row">
+          <input type="password" id="apiKeyInput" placeholder="AIza..." style="flex:1;" />
+          <button id="btnSaveKey">حفظ</button>
+        </div>
+      </div>
 
-          const state = {
-            pdfDoc: null,
-            totalPages: 0,
-            currentPage: 1,
-            scale: 1.0,
-            showOriginal: false,
-            lruCache: new Map(),
-            maxCache: 5,
-            pageBubbles: new Map(),
-            selectedBubbleId: null,
-            apiKey: localStorage.getItem("manga_gemini_key") || "",
-            isDemo: false,
-            demoCanvas: null
-          };
+      <div class="row">
+        <div class="field">
+          <label>الخط العربي</label>
+          <select id="fontSelect">
+            <option value="Cairo">Cairo</option>
+            <option value="Tajawal">Tajawal</option>
+            <option value="Changa">Changa</option>
+            <option value="Lalezar">Lalezar</option>
+            <option value="Amiri">Amiri</option>
+            <option value="Readex Pro">Readex Pro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>حجم الخط</label>
+          <input type="number" id="fontSizeInput" min="10" max="64" value="18" />
+        </div>
+      </div>
 
-          const el = {
-            pdfInput: document.getElementById("pdfInput"),
-            btnOpenPdf: document.getElementById("btnOpenPdf"),
-            btnEmptyOpen: document.getElementById("btnEmptyOpen"),
-            btnDemo: document.getElementById("btnDemo"),
-            emptyState: document.getElementById("emptyState"),
-            stageWrap: document.getElementById("stageWrap"),
-            mainCanvas: document.getElementById("mainCanvas"),
-            overlaysLayer: document.getElementById("overlaysLayer"),
-            drawer: document.getElementById("drawer"),
-            btnToggleDrawer: document.getElementById("btnToggleDrawer"),
-            btnCloseDrawer: document.getElementById("btnCloseDrawer"),
-            btnPrev: document.getElementById("btnPrev"),
-            btnNext: document.getElementById("btnNext"),
-            pageIndicator: document.getElementById("pageIndicator"),
-            btnZoomIn: document.getElementById("btnZoomIn"),
-            btnZoomOut: document.getElementById("btnZoomOut"),
-            btnOrig: document.getElementById("btnOrig"),
-            btnTranslatePage: document.getElementById("btnTranslatePage"),
-            btnBatchTranslate: document.getElementById("btnBatchTranslate"),
-            rangeStart: document.getElementById("rangeStart"),
-            rangeEnd: document.getElementById("rangeEnd"),
-            apiKeyInput: document.getElementById("apiKeyInput"),
-            btnSaveKey: document.getElementById("btnSaveKey"),
-            fontSelect: document.getElementById("fontSelect"),
-            fontSizeInput: document.getElementById("fontSizeInput"),
-            btnAddBubble: document.getElementById("btnAddBubble"),
-            bubbleEditor: document.getElementById("bubbleEditor"),
-            bubbleTextInput: document.getElementById("bubbleTextInput"),
-            btnAutoCleanBubble: document.getElementById("btnAutoCleanBubble"),
-            btnDeleteBubble: document.getElementById("btnDeleteBubble"),
-            btnExportPng: document.getElementById("btnExportPng"),
-            btnExportPdf: document.getElementById("btnExportPdf"),
-            toast: document.getElementById("toast"),
-            progressBar: document.getElementById("progressBar"),
-            progressFill: document.getElementById("progressFill")
-          };
+      <div id="bubbleEditor" style="display:none; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:8px;">
+        <div class="field">
+          <label>نص الفقاعة المحددة</label>
+          <textarea id="bubbleTextInput" placeholder="اكتب الترجمة العربية هنا..."></textarea>
+        </div>
+        <div class="row">
+          <button id="btnAutoCleanBubble">🧹 تنظيف تلقائي</button>
+          <button class="danger" id="btnDeleteBubble">حذف الفقاعة</button>
+        </div>
+      </div>
+    </section>
 
-          el.apiKeyInput.value = state.apiKey;
+    <footer class="bottombar">
+      <div class="nav-group">
+        <button id="btnPrev">◀</button>
+        <div class="page-badge" id="pageIndicator">0 / 0</div>
+        <button id="btnNext">▶</button>
+      </div>
+      <div class="nav-group">
+        <button id="btnZoomOut">－</button>
+        <button id="btnZoomIn">＋</button>
+        <button id="btnOrig">الأصل</button>
+      </div>
+    </footer>
 
-          function showToast(msg, duration) {
-            const ms = duration || 2400;
-            el.toast.textContent = msg;
-            el.toast.classList.add("show");
-            clearTimeout(showToast._t);
-            showToast._t = setTimeout(function() {
-              el.toast.classList.remove("show");
-            }, ms);
-          }
+    <input type="file" id="pdfInput" accept="application/pdf" />
+  </div>
 
-          function setProgress(pct, active) {
-            const isActive = active === undefined ? true : Boolean(active);
-            el.progressBar.classList.toggle("active", isActive);
-            el.progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
-          }
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-          function getBubbles(pageNum) {
-            const p = pageNum || state.currentPage;
-            if (!state.pageBubbles.has(p)) {
-              state.pageBubbles.set(p, []);
-            }
-            return state.pageBubbles.get(p);
-          }
+    const state = {
+      pdfDoc: null,
+      totalPages: 0,
+      currentPage: 1,
+      scale: 1.0,
+      showOriginal: false,
+      lruCache: new Map(),
+      maxCache: 5,
+      pageBubbles: new Map(),
+      selectedBubbleId: null,
+      apiKey: localStorage.getItem("manga_gemini_key") || "",
+      isDemo: false,
+      demoCanvas: null
+    };
 
-          function cachePut(key, dataUrl) {
-            if (state.lruCache.has(key)) state.lruCache.delete(key);
-            state.lruCache.set(key, dataUrl);
-            if (state.lruCache.size > state.maxCache) {
-              const oldestKey = state.lruCache.keys().next().value;
-              state.lruCache.delete(oldestKey);
-            }
-          }
+    const el = {
+      pdfInput: document.getElementById("pdfInput"),
+      btnOpenPdf: document.getElementById("btnOpenPdf"),
+      btnEmptyOpen: document.getElementById("btnEmptyOpen"),
+      btnDemo: document.getElementById("btnDemo"),
+      emptyState: document.getElementById("emptyState"),
+      stageWrap: document.getElementById("stageWrap"),
+      mainCanvas: document.getElementById("mainCanvas"),
+      overlaysLayer: document.getElementById("overlaysLayer"),
+      drawer: document.getElementById("drawer"),
+      btnToggleDrawer: document.getElementById("btnToggleDrawer"),
+      btnCloseDrawer: document.getElementById("btnCloseDrawer"),
+      btnPrev: document.getElementById("btnPrev"),
+      btnNext: document.getElementById("btnNext"),
+      pageIndicator: document.getElementById("pageIndicator"),
+      btnZoomIn: document.getElementById("btnZoomIn"),
+      btnZoomOut: document.getElementById("btnZoomOut"),
+      btnOrig: document.getElementById("btnOrig"),
+      btnTranslatePage: document.getElementById("btnTranslatePage"),
+      btnBatchTranslate: document.getElementById("btnBatchTranslate"),
+      rangeStart: document.getElementById("rangeStart"),
+      rangeEnd: document.getElementById("rangeEnd"),
+      apiKeyInput: document.getElementById("apiKeyInput"),
+      btnSaveKey: document.getElementById("btnSaveKey"),
+      fontSelect: document.getElementById("fontSelect"),
+      fontSizeInput: document.getElementById("fontSizeInput"),
+      btnAddBubble: document.getElementById("btnAddBubble"),
+      bubbleEditor: document.getElementById("bubbleEditor"),
+      bubbleTextInput: document.getElementById("bubbleTextInput"),
+      btnAutoCleanBubble: document.getElementById("btnAutoCleanBubble"),
+      btnDeleteBubble: document.getElementById("btnDeleteBubble"),
+      btnExportPng: document.getElementById("btnExportPng"),
+      btnExportPdf: document.getElementById("btnExportPdf"),
+      toast: document.getElementById("toast"),
+      progressBar: document.getElementById("progressBar"),
+      progressFill: document.getElementById("progressFill")
+    };
 
-          async function getCleanPageImage(pageNum) {
-            if (state.isDemo && state.demoCanvas) {
-              return state.demoCanvas.toDataURL("image/jpeg", 0.85);
-            }
-            const cacheKey = pageNum + "_" + state.scale.toFixed(2);
-            if (state.lruCache.has(cacheKey)) {
-              const val = state.lruCache.get(cacheKey);
-              state.lruCache.delete(cacheKey);
-              state.lruCache.set(cacheKey, val);
-              return val;
-            }
-            const page = await state.pdfDoc.getPage(pageNum);
-            const viewportWidth = Math.min(window.innerWidth - 24, 900);
-            const unscaled = page.getViewport({ scale: 1 });
-            const fitScale = (viewportWidth / unscaled.width) * state.scale;
-            const viewport = page.getViewport({ scale: Math.max(0.5, Math.min(2.2, fitScale)) });
+    el.apiKeyInput.value = state.apiKey;
 
-            const tempCanvas = document.createElement("canvas");
-            tempCanvas.width = Math.floor(viewport.width);
-            tempCanvas.height = Math.floor(viewport.height);
-            const ctx = tempCanvas.getContext("2d", { willReadFrequently: true });
-            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+    function showToast(msg, duration) {
+      const ms = duration || 2400;
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.toast.classList.remove("show");
+      }, ms);
+    }
 
-            const dataUrl = tempCanvas.toDataURL("image/jpeg", 0.84);
-            tempCanvas.width = 0;
-            tempCanvas.height = 0;
-            cachePut(cacheKey, dataUrl);
-            return dataUrl;
-          }
+    function setProgress(pct, active) {
+      const isActive = active === undefined ? true : Boolean(active);
+      el.progressBar.classList.toggle("active", isActive);
+      el.progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
 
-          function sampleBorderColor(ctx, x, y, w, h) {
-            const cw = ctx.canvas.width;
-            const ch = ctx.canvas.height;
-            const px = Math.max(0, Math.min(cw - 1, Math.round(x)));
-            const py = Math.max(0, Math.min(ch - 1, Math.round(y)));
-            const pw = Math.max(4, Math.min(cw - px, Math.round(w)));
-            const ph = Math.max(4, Math.min(ch - py, Math.round(h)));
+    function getBubbles(pageNum) {
+      const p = pageNum || state.currentPage;
+      if (!state.pageBubbles.has(p)) {
+        state.pageBubbles.set(p, []);
+      }
+      return state.pageBubbles.get(p);
+    }
 
-            let rSum = 0, gSum = 0, bSum = 0, count = 0;
-            const samples = [
-              [px + 2, py + 2],
-              [px + pw - 2, py + 2],
-              [px + 2, py + ph - 2],
-              [px + pw - 2, py + ph - 2],
-              [px + Math.floor(pw / 2), py + 2],
-              [px + Math.floor(pw / 2), py + ph - 2]
-            ];
-            for (let i = 0; i < samples.length; i++) {
-              const sx = Math.max(0, Math.min(cw - 1, samples[i][0]));
-              const sy = Math.max(0, Math.min(ch - 1, samples[i][1]));
-              const d = ctx.getImageData(sx, sy, 1, 1).data;
-              rSum += d[0];
-              gSum += d[1];
-              bSum += d[2];
-              count++;
-            }
-            const r = Math.round(rSum / count);
-            const g = Math.round(gSum / count);
-            const b = Math.round(bSum / count);
-            return "rgb(" + r + ", " + g + ", " + b + ")";
-          }
+    function cachePut(key, dataUrl) {
+      if (state.lruCache.has(key)) state.lruCache.delete(key);
+      state.lruCache.set(key, dataUrl);
+      if (state.lruCache.size > state.maxCache) {
+        const oldestKey = state.lruCache.keys().next().value;
+        state.lruCache.delete(oldestKey);
+      }
+    }
 
-          function wrapArabicText(ctx, text, maxWidth) {
-            const words = (text || "").trim().split(/\s+/).filter(Boolean);
-            if (!words.length) return [];
-            const lines = [];
-            let current = words[0];
-            for (let i = 1; i < words.length; i++) {
-              const test = current + " " + words[i];
-              if (ctx.measureText(test).width <= maxWidth) {
-                current = test;
-              } else {
-                lines.push(current);
-                current = words[i];
-              }
-            }
-            lines.push(current);
-            return lines;
-          }
+    async function getCleanPageImage(pageNum) {
+      if (state.isDemo && state.demoCanvas) {
+        return state.demoCanvas.toDataURL("image/jpeg", 0.85);
+      }
+      const cacheKey = pageNum + "_" + state.scale.toFixed(2);
+      if (state.lruCache.has(cacheKey)) {
+        const val = state.lruCache.get(cacheKey);
+        state.lruCache.delete(cacheKey);
+        state.lruCache.set(cacheKey, val);
+        return val;
+      }
+      const page = await state.pdfDoc.getPage(pageNum);
+      const viewportWidth = Math.min(window.innerWidth - 24, 900);
+      const unscaled = page.getViewport({ scale: 1 });
+      const fitScale = (viewportWidth / unscaled.width) * state.scale;
+      const viewport = page.getViewport({ scale: Math.max(0.5, Math.min(2.2, fitScale)) });
 
-          function drawBubbleOnCanvas(ctx, bubble, cw, ch) {
-            const x = bubble.x * cw;
-            const y = bubble.y * ch;
-            const w = bubble.w * cw;
-            const h = bubble.h * ch;
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = Math.floor(viewport.width);
+      tempCanvas.height = Math.floor(viewport.height);
+      const ctx = tempCanvas.getContext("2d", { willReadFrequently: true });
+      await page.render({ canvasContext: ctx, viewport }).promise;
 
-            ctx.save();
-            ctx.fillStyle = bubble.bg || "#ffffff";
-            ctx.beginPath();
-            ctx.roundRect(x, y, w, h, Math.min(w, h) * 0.22);
-            ctx.fill();
+      const dataUrl = tempCanvas.toDataURL("image/jpeg", 0.84);
+      tempCanvas.width = 0;
+      tempCanvas.height = 0;
+      cachePut(cacheKey, dataUrl);
+      return dataUrl;
+    }
 
-            const fontFamily = bubble.font || el.fontSelect.value || "Cairo";
-            let fontSize = bubble.fontSize || Number(el.fontSizeInput.value) || 18;
-            ctx.fillStyle = bubble.fg || "#111827";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
+    function sampleBorderColor(ctx, x, y, w, h) {
+      const cw = ctx.canvas.width;
+      const ch = ctx.canvas.height;
+      const px = Math.max(0, Math.min(cw - 1, Math.round(x)));
+      const py = Math.max(0, Math.min(ch - 1, Math.round(y)));
+      const pw = Math.max(4, Math.min(cw - px, Math.round(w)));
+      const ph = Math.max(4, Math.min(ch - py, Math.round(h)));
 
-            let lines = [];
-            for (let attempt = 0; attempt < 6; attempt++) {
-              ctx.font = "700 " + fontSize + 'px "' + fontFamily + '", sans-serif';
-              lines = wrapArabicText(ctx, bubble.text, Math.max(20, w - 12));
-              const lineHeight = fontSize * 1.28;
-              if (lines.length * lineHeight <= h - 6 || fontSize <= 11) break;
-              fontSize -= 2;
-            }
+      let rSum = 0, gSum = 0, bSum = 0, count = 0;
+      const samples = [
+        [px + 2, py + 2],
+        [px + pw - 2, py + 2],
+        [px + 2, py + ph - 2],
+        [px + pw - 2, py + ph - 2],
+        [px + Math.floor(pw / 2), py + 2],
+        [px + Math.floor(pw / 2), py + ph - 2]
+      ];
+      for (let i = 0; i < samples.length; i++) {
+        const sx = Math.max(0, Math.min(cw - 1, samples[i][0]));
+        const sy = Math.max(0, Math.min(ch - 1, samples[i][1]));
+        const d = ctx.getImageData(sx, sy, 1, 1).data;
+        rSum += d[0];
+        gSum += d[1];
+        bSum += d[2];
+        count++;
+      }
+      const r = Math.round(rSum / count);
+      const g = Math.round(gSum / count);
+      const b = Math.round(bSum / count);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
 
-            const lineHeight = fontSize * 1.28;
-            const startY = y + h / 2 - ((lines.length - 1) * lineHeight) / 2;
-            lines.forEach(function(line, idx) {
-              ctx.fillText(line, x + w / 2, startY + idx * lineHeight);
-            });
-            ctx.restore();
-          }
+    function wrapArabicText(ctx, text, maxWidth) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      const lines = [];
+      let current = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = current + " " + words[i];
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      return lines;
+    }
 
-          async function renderCurrentPage() {
-            if (!state.pdfDoc && !state.isDemo) return;
-            el.emptyState.style.display = "none";
-            el.stageWrap.style.display = "inline-block";
+    function drawBubbleOnCanvas(ctx, bubble, cw, ch) {
+      const x = bubble.x * cw;
+      const y = bubble.y * ch;
+      const w = bubble.w * cw;
+      const h = bubble.h * ch;
 
-            const imgSrc = await getCleanPageImage(state.currentPage);
-            const img = new Image();
-            img.onload = function() {
-              const canvas = el.mainCanvas;
-              canvas.width = img.width;
-              canvas.height = img.height;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0);
+      ctx.save();
+      ctx.fillStyle = bubble.bg || "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, Math.min(w, h) * 0.22);
+      ctx.fill();
 
-              if (!state.showOriginal) {
-                const bubbles = getBubbles(state.currentPage);
-                bubbles.forEach(function(b) {
-                  drawBubbleOnCanvas(ctx, b, canvas.width, canvas.height);
-                });
-              }
-              renderOverlays();
-              el.pageIndicator.textContent = state.currentPage + " / " + state.totalPages;
-            };
-            img.src = imgSrc;
-          }
+      const fontFamily = bubble.font || el.fontSelect.value || "Cairo";
+      let fontSize = bubble.fontSize || Number(el.fontSizeInput.value) || 18;
+      ctx.fillStyle = bubble.fg || "#111827";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
-          function renderOverlays() {
-            el.overlaysLayer.innerHTML = "";
-            if (state.showOriginal) return;
+      let lines = [];
+      for (let attempt = 0; attempt < 6; attempt++) {
+        ctx.font = `700 ${fontSize}px "${fontFamily}", sans-serif`;
+        lines = wrapArabicText(ctx, bubble.text, Math.max(20, w - 12));
+        const lineHeight = fontSize * 1.28;
+        if (lines.length * lineHeight <= h - 6 || fontSize <= 11) break;
+        fontSize -= 2;
+      }
 
-            const cw = el.mainCanvas.clientWidth;
-            const ch = el.mainCanvas.clientHeight;
-            if (!cw || !ch) return;
+      const lineHeight = fontSize * 1.28;
+      const startY = y + h / 2 - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, x + w / 2, startY + idx * lineHeight);
+      });
+      ctx.restore();
+    }
 
-            const bubbles = getBubbles(state.currentPage);
-            bubbles.forEach(function(b) {
-              const div = document.createElement("div");
-              div.className = "bubble-overlay" + (b.id === state.selectedBubbleId ? " selected" : "");
-              div.style.left = (b.x * cw) + "px";
-              div.style.top = (b.y * ch) + "px";
-              div.style.width = (b.w * cw) + "px";
-              div.style.height = (b.h * ch) + "px";
+    async function renderCurrentPage() {
+      if (!state.pdfDoc && !state.isDemo) return;
+      el.emptyState.style.display = "none";
+      el.stageWrap.style.display = "inline-block";
 
-              const handle = document.createElement("div");
-              handle.className = "resize-handle";
-              div.appendChild(handle);
+      const imgSrc = await getCleanPageImage(state.currentPage);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = el.mainCanvas;
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
 
-              div.addEventListener("pointerdown", function(e) {
-                e.stopPropagation();
-                selectBubble(b.id);
-                const isResize = e.target === handle;
-                const startX = e.clientX;
-                const startY = e.clientY;
-                const orig = { x: b.x, y: b.y, w: b.w, h: b.h };
+        if (!state.showOriginal) {
+          const bubbles = getBubbles(state.currentPage);
+          bubbles.forEach((b) => drawBubbleOnCanvas(ctx, b, canvas.width, canvas.height));
+        }
+        renderOverlays();
+        el.pageIndicator.textContent = `${state.currentPage} / ${state.totalPages}`;
+      };
+      img.src = imgSrc;
+    }
 
-                const onMove = function(ev) {
-                  const dx = (ev.clientX - startX) / cw;
-                  const dy = (ev.clientY - startY) / ch;
-                  if (isResize) {
-                    b.w = Math.max(0.08, Math.min(1 - b.x, orig.w + dx));
-                    b.h = Math.max(0.05, Math.min(1 - b.y, orig.h + dy));
-                  } else {
-                    b.x = Math.max(0, Math.min(1 - b.w, orig.x + dx));
-                    b.y = Math.max(0, Math.min(1 - b.h, orig.y + dy));
-                  }
-                  renderCurrentPage();
-                };
+    function renderOverlays() {
+      el.overlaysLayer.innerHTML = "";
+      if (state.showOriginal) return;
 
-                const onUp = function() {
-                  window.removeEventListener("pointermove", onMove);
-                  window.removeEventListener("pointerup", onUp);
-                };
+      const cw = el.mainCanvas.clientWidth;
+      const ch = el.mainCanvas.clientHeight;
+      if (!cw || !ch) return;
 
-                window.addEventListener("pointermove", onMove);
-                window.addEventListener("pointerup", onUp);
-              });
+      const bubbles = getBubbles(state.currentPage);
+      bubbles.forEach((b) => {
+        const div = document.createElement("div");
+        div.className = "bubble-overlay" + (b.id === state.selectedBubbleId ? " selected" : "");
+        div.style.left = (b.x * cw) + "px";
+        div.style.top = (b.y * ch) + "px";
+        div.style.width = (b.w * cw) + "px";
+        div.style.height = (b.h * ch) + "px";
 
-              el.overlaysLayer.appendChild(div);
-            });
-          }
+        const handle = document.createElement("div");
+        handle.className = "resize-handle";
+        div.appendChild(handle);
 
-          function selectBubble(id) {
-            state.selectedBubbleId = id;
-            const b = getBubbles().find(function(x) { return x.id === id; });
-            if (b) {
-              el.bubbleEditor.style.display = "flex";
-              el.bubbleTextInput.value = b.text || "";
-              el.fontSizeInput.value = b.fontSize || 18;
-              if (b.font) el.fontSelect.value = b.font;
-              el.drawer.classList.add("open");
+        div.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          selectBubble(b.id);
+          const isResize = e.target === handle;
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const orig = { x: b.x, y: b.y, w: b.w, h: b.h };
+
+          const onMove = (ev) => {
+            const dx = (ev.clientX - startX) / cw;
+            const dy = (ev.clientY - startY) / ch;
+            if (isResize) {
+              b.w = Math.max(0.08, Math.min(1 - b.x, orig.w + dx));
+              b.h = Math.max(0.05, Math.min(1 - b.y, orig.h + dy));
             } else {
-              el.bubbleEditor.style.display = "none";
+              b.x = Math.max(0, Math.min(1 - b.w, orig.x + dx));
+              b.y = Math.max(0, Math.min(1 - b.h, orig.y + dy));
             }
-            renderOverlays();
-          }
-
-          function addBubble(x, y, w, h, text) {
-            const bx = x === undefined ? 0.2 : x;
-            const by = y === undefined ? 0.2 : y;
-            const bw = w === undefined ? 0.45 : w;
-            const bh = h === undefined ? 0.14 : h;
-            const bText = text === undefined ? "ترجمة جديدة" : text;
-
-            const ctx = el.mainCanvas.getContext("2d");
-            const bg = (ctx && el.mainCanvas.width > 0)
-              ? sampleBorderColor(ctx, bx * el.mainCanvas.width, by * el.mainCanvas.height, bw * el.mainCanvas.width, bh * el.mainCanvas.height)
-              : "#ffffff";
-
-            const bubble = {
-              id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-              x: bx,
-              y: by,
-              w: bw,
-              h: bh,
-              text: bText,
-              bg: bg,
-              fg: "#111827",
-              font: el.fontSelect.value,
-              fontSize: Number(el.fontSizeInput.value) || 18
-            };
-            getBubbles().push(bubble);
-            selectBubble(bubble.id);
-            renderCurrentPage();
-          }
-
-          async function translatePageWithAI(pageNum) {
-            const pNum = pageNum || state.currentPage;
-            const key = state.apiKey.trim();
-            if (!key) {
-              showToast("أدخل مفتاح Gemini API أولاً من قسم الأدوات");
-              el.drawer.classList.add("open");
-              return;
-            }
-
-            showToast("جاري تحليل وترجمة الصفحة " + pNum + "...");
-            const imgSrc = await getCleanPageImage(pNum);
-            const base64Data = imgSrc.split(",")[1];
-
-            const prompt = 'أنت خبير ترجمة مانجو وقصص مصورة إلى العربية.\nانظر إلى هذه الصفحة وابحث عن فقاعات الحوار أو النصوص الإنجليزية.\nأعد JSON فقط (بدون markdown) بهذا الشكل:\n{"bubbles":[{"x":0.15,"y":0.1,"w":0.35,"h":0.15,"text":"الترجمة العربية"}]}';
-
-            const res = await fetch(
-              "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key),
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  contents: [{
-                    parts: [
-                      { text: prompt },
-                      { inline_data: { mime_type: "image/jpeg", data: base64Data } }
-                    ]
-                  }]
-                })
-              }
-            );
-
-            if (!res.ok) {
-              throw new Error("فشل الاتصال بـ Gemini API");
-            }
-
-            const data = await res.json();
-            const rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
-            const cleaned = rawText.replace(/```json|```/g, "").trim();
-            const parsed = JSON.parse(cleaned);
-
-            const newBubbles = [];
-            const tempCtx = el.mainCanvas.getContext("2d");
-            const cw = el.mainCanvas.width || 800;
-            const ch = el.mainCanvas.height || 1100;
-
-            const list = (parsed && parsed.bubbles) || [];
-            for (let i = 0; i < list.length; i++) {
-              const item = list[i];
-              const x = Math.max(0, Math.min(0.9, Number(item.x) || 0.1));
-              const y = Math.max(0, Math.min(0.9, Number(item.y) || 0.1));
-              const w = Math.max(0.08, Math.min(1 - x, Number(item.w) || 0.3));
-              const h = Math.max(0.06, Math.min(1 - y, Number(item.h) || 0.12));
-              const bg = tempCtx ? sampleBorderColor(tempCtx, x * cw, y * ch, w * cw, h * ch) : "#ffffff";
-
-              newBubbles.push({
-                id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                x: x,
-                y: y,
-                w: w,
-                h: h,
-                text: String(item.text || ""),
-                bg: bg,
-                fg: "#111827",
-                font: el.fontSelect.value,
-                fontSize: Number(el.fontSizeInput.value) || 18
-              });
-            }
-
-            state.pageBubbles.set(pNum, newBubbles);
-            if (pNum === state.currentPage) {
-              await renderCurrentPage();
-            }
-            showToast("تمت ترجمة الصفحة " + pNum + " بنجاح");
-          }
-
-          async function exportPdf() {
-            if (!state.pdfDoc && !state.isDemo) return;
-            const jsPDF = window.jspdf.jsPDF;
-            const start = Math.max(1, Math.min(state.totalPages, Number(el.rangeStart.value) || 1));
-            const end = Math.max(start, Math.min(state.totalPages, Number(el.rangeEnd.value) || state.totalPages));
-
-            showToast("جاري تجهيز ملف PDF...");
-            setProgress(5, true);
-
-            let pdf = null;
-            const total = end - start + 1;
-
-            for (let i = 0; i < total; i++) {
-              const p = start + i;
-              const baseImg = await getCleanPageImage(p);
-              const img = new Image();
-              await new Promise(function(resolve) {
-                img.onload = resolve;
-                img.src = baseImg;
-              });
-
-              const c = document.createElement("canvas");
-              c.width = img.width;
-              c.height = img.height;
-              const ctx = c.getContext("2d");
-              ctx.drawImage(img, 0, 0);
-
-              const bubbles = getBubbles(p);
-              bubbles.forEach(function(b) {
-                drawBubbleOnCanvas(ctx, b, c.width, c.height);
-              });
-
-              const pageDataUrl = c.toDataURL("image/jpeg", 0.85);
-              const orientation = c.width > c.height ? "l" : "p";
-              if (!pdf) {
-                pdf = new jsPDF({ orientation: orientation, unit: "px", format: [c.width, c.height] });
-              } else {
-                pdf.addPage([c.width, c.height], orientation);
-              }
-              pdf.addImage(pageDataUrl, "JPEG", 0, 0, c.width, c.height);
-
-              c.width = 0;
-              c.height = 0;
-              setProgress(((i + 1) / total) * 100, true);
-            }
-
-            pdf.save("manga_translated.pdf");
-            setProgress(0, false);
-            showToast("تم تحميل ملف PDF المترجم");
-          }
-
-          function createDemoPage() {
-            state.isDemo = true;
-            state.pdfDoc = null;
-            state.totalPages = 1;
-            state.currentPage = 1;
-            state.lruCache.clear();
-            state.pageBubbles.clear();
-
-            const c = document.createElement("canvas");
-            c.width = 640;
-            c.height = 900;
-            const ctx = c.getContext("2d");
-            ctx.fillStyle = "#f9fafb";
-            ctx.fillRect(0, 0, 640, 900);
-
-            ctx.fillStyle = "#1e293b";
-            ctx.fillRect(40, 420, 560, 420);
-
-            ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = "#111827";
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.ellipse(220, 170, 145, 75, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = "#111827";
-            ctx.font = "bold 24px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("ARE YOU READY?", 220, 178);
-
-            state.demoCanvas = c;
-            el.rangeStart.value = 1;
-            el.rangeEnd.value = 1;
-            renderCurrentPage();
-          }
-
-          el.btnOpenPdf.onclick = function() { el.pdfInput.click(); };
-          el.btnEmptyOpen.onclick = function() { el.pdfInput.click(); };
-          el.btnDemo.onclick = createDemoPage;
-
-          el.pdfInput.onchange = async function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const buf = await file.arrayBuffer();
-            state.isDemo = false;
-            state.pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
-            state.totalPages = state.pdfDoc.numPages;
-            state.currentPage = 1;
-            state.lruCache.clear();
-            state.pageBubbles.clear();
-            state.selectedBubbleId = null;
-            el.bubbleEditor.style.display = "none";
-            el.rangeStart.value = 1;
-            el.rangeEnd.value = Math.min(state.totalPages, 10);
-            await renderCurrentPage();
-            showToast("تم فتح الملف (" + state.totalPages + " صفحة)");
-          };
-
-          el.btnToggleDrawer.onclick = function() { el.drawer.classList.toggle("open"); };
-          el.btnCloseDrawer.onclick = function() { el.drawer.classList.remove("open"); };
-
-          el.btnPrev.onclick = function() {
-            if (state.currentPage > 1) {
-              state.currentPage--;
-              state.selectedBubbleId = null;
-              el.bubbleEditor.style.display = "none";
-              renderCurrentPage();
-            }
-          };
-
-          el.btnNext.onclick = function() {
-            if (state.currentPage < state.totalPages) {
-              state.currentPage++;
-              state.selectedBubbleId = null;
-              el.bubbleEditor.style.display = "none";
-              renderCurrentPage();
-            }
-          };
-
-          el.btnZoomIn.onclick = function() {
-            state.scale = Math.min(2.0, Number((state.scale + 0.2).toFixed(2)));
             renderCurrentPage();
           };
 
-          el.btnZoomOut.onclick = function() {
-            state.scale = Math.max(0.6, Number((state.scale - 0.2).toFixed(2)));
-            renderCurrentPage();
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
           };
 
-          el.btnOrig.onclick = function() {
-            state.showOriginal = !state.showOriginal;
-            el.btnOrig.classList.toggle("active-toggle", state.showOriginal);
-            renderCurrentPage();
-          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
 
-          el.btnSaveKey.onclick = function() {
-            state.apiKey = el.apiKeyInput.value.trim();
-            localStorage.setItem("manga_gemini_key", state.apiKey);
-            showToast("تم حفظ المفتاح محلياً");
-          };
+        el.overlaysLayer.appendChild(div);
+      });
+    }
 
-          el.btnTranslatePage.onclick = async function() {
-            try {
-              await translatePageWithAI(state.currentPage);
-            } catch (err) {
-              showToast((err && err.message) || "حدث خطأ أثناء الترجمة");
-            }
-          };
+    function selectBubble(id) {
+      state.selectedBubbleId = id;
+      const b = getBubbles().find((x) => x.id === id);
+      if (b) {
+        el.bubbleEditor.style.display = "flex";
+        el.bubbleTextInput.value = b.text || "";
+        el.fontSizeInput.value = b.fontSize || 18;
+        if (b.font) el.fontSelect.value = b.font;
+        el.drawer.classList.add("open");
+      } else {
+        el.bubbleEditor.style.display = "none";
+      }
+      renderOverlays();
+    }
 
-          el.btnBatchTranslate.onclick = async function() {
-            const start = Math.max(1, Math.min(state.totalPages, Number(el.rangeStart.value) || 1));
-            const end = Math.max(start, Math.min(state.totalPages, Number(el.rangeEnd.value) || start));
-            const total = end - start + 1;
-            setProgress(5, true);
-            for (let i = 0; i < total; i++) {
-              try {
-                await translatePageWithAI(start + i);
-              } catch (err) {
-                showToast("توقف عند صفحة " + (start + i) + ": " + ((err && err.message) || ""));
-                break;
-              }
-              setProgress(((i + 1) / total) * 100, true);
-            }
-            setProgress(0, false);
-          };
+    function addBubble(x = 0.2, y = 0.2, w = 0.45, h = 0.14, text = "ترجمة جديدة") {
+      const ctx = el.mainCanvas.getContext("2d");
+      const bg = (ctx && el.mainCanvas.width > 0)
+        ? sampleBorderColor(ctx, x * el.mainCanvas.width, y * el.mainCanvas.height, w * el.mainCanvas.width, h * el.mainCanvas.height)
+        : "#ffffff";
 
-          el.btnAddBubble.onclick = function() { addBubble(); };
+      const bubble = {
+        id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        x,
+        y,
+        w,
+        h,
+        text,
+        bg,
+        fg: "#111827",
+        font: el.fontSelect.value,
+        fontSize: Number(el.fontSizeInput.value) || 18
+      };
+      getBubbles().push(bubble);
+      selectBubble(bubble.id);
+      renderCurrentPage();
+    }
 
-          el.bubbleTextInput.oninput = function() {
-            const b = getBubbles().find(function(x) { return x.id === state.selectedBubbleId; });
-            if (b) {
-              b.text = el.bubbleTextInput.value;
-              renderCurrentPage();
-            }
-          };
+    async function translatePageWithAI(pageNum = state.currentPage) {
+      const key = state.apiKey.trim();
+      if (!key) {
+        showToast("أدخل مفتاح Gemini API أولاً من قسم الأدوات");
+        el.drawer.classList.add("open");
+        return;
+      }
 
-          el.fontSelect.onchange = function() {
-            const b = getBubbles().find(function(x) { return x.id === state.selectedBubbleId; });
-            if (b) b.font = el.fontSelect.value;
-            renderCurrentPage();
-          };
+      showToast("جاري تحليل وترجمة الصفحة " + pageNum + "...");
+      const imgSrc = await getCleanPageImage(pageNum);
+      const base64Data = imgSrc.split(",")[1];
 
-          el.fontSizeInput.oninput = function() {
-            const size = Number(el.fontSizeInput.value) || 18;
-            const b = getBubbles().find(function(x) { return x.id === state.selectedBubbleId; });
-            if (b) b.fontSize = size;
-            renderCurrentPage();
-          };
+      const prompt = `أنت خبير ترجمة مانجو وقصص مصورة إلى العربية.
+انظر إلى هذه الصفحة وابحث عن فقاعات الحوار أو النصوص الإنجليزية.
+أعد JSON فقط (بدون markdown) بهذا الشكل:
+{"bubbles":[{"x":0.15,"y":0.1,"w":0.35,"h":0.15,"text":"الترجمة العربية"}]}`;
 
-          el.btnAutoCleanBubble.onclick = function() {
-            const b = getBubbles().find(function(x) { return x.id === state.selectedBubbleId; });
-            const ctx = el.mainCanvas.getContext("2d");
-            if (b && ctx && el.mainCanvas.width > 0) {
-              b.bg = sampleBorderColor(
-                ctx,
-                b.x * el.mainCanvas.width,
-                b.y * el.mainCanvas.height,
-                b.w * el.mainCanvas.width,
-                b.h * el.mainCanvas.height
-              );
-              renderCurrentPage();
-              showToast("تم مطابقة لون الخلفية تلقائياً");
-            }
-          };
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+              ]
+            }]
+          })
+        }
+      );
 
-          el.btnDeleteBubble.onclick = function() {
-            const list = getBubbles();
-            const idx = list.findIndex(function(x) { return x.id === state.selectedBubbleId; });
-            if (idx !== -1) {
-              list.splice(idx, 1);
-              state.selectedBubbleId = null;
-              el.bubbleEditor.style.display = "none";
-              renderCurrentPage();
-            }
-          };
+      if (!res.ok) {
+        throw new Error("فشل الاتصال بـ Gemini API");
+      }
 
-          el.btnExportPng.onclick = function() {
-            if (!el.mainCanvas.width) return;
-            const link = document.createElement("a");
-            link.download = "manga_page_" + state.currentPage + ".png";
-            link.href = el.mainCanvas.toDataURL("image/png");
-            link.click();
-          };
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = rawText.replace(/```json|```/g, "").trim();
+      const parsed = JSON.parse(cleaned);
 
-          el.btnExportPdf.onclick = exportPdf;
+      const newBubbles = [];
+      const tempCtx = el.mainCanvas.getContext("2d");
+      const cw = el.mainCanvas.width || 800;
+      const ch = el.mainCanvas.height || 1100;
 
-          window.addEventListener("resize", function() {
-            if (state.pdfDoc || state.isDemo) {
-              state.lruCache.clear();
-              renderCurrentPage();
-            }
-          });
-        //]]>
-        </script>
-      </b:includable>
-    </b:widget>
-  </b:section>
+      for (const item of (parsed?.bubbles || [])) {
+        const x = Math.max(0, Math.min(0.9, Number(item.x) || 0.1));
+        const y = Math.max(0, Math.min(0.9, Number(item.y) || 0.1));
+        const w = Math.max(0.08, Math.min(1 - x, Number(item.w) || 0.3));
+        const h = Math.max(0.06, Math.min(1 - y, Number(item.h) || 0.12));
+        const bg = tempCtx ? sampleBorderColor(tempCtx, x * cw, y * ch, w * cw, h * ch) : "#ffffff";
+
+        newBubbles.push({
+          id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          x,
+          y,
+          w,
+          h,
+          text: String(item.text || ""),
+          bg,
+          fg: "#111827",
+          font: el.fontSelect.value,
+          fontSize: Number(el.fontSizeInput.value) || 18
+        });
+      }
+
+      state.pageBubbles.set(pageNum, newBubbles);
+      if (pageNum === state.currentPage) {
+        await renderCurrentPage();
+      }
+      showToast("تمت ترجمة الصفحة " + pageNum + " بنجاح");
+    }
+
+    async function exportPdf() {
+      if (!state.pdfDoc && !state.isDemo) return;
+      const { jsPDF } = window.jspdf;
+      const start = Math.max(1, Math.min(state.totalPages, Number(el.rangeStart.value) || 1));
+      const end = Math.max(start, Math.min(state.totalPages, Number(el.rangeEnd.value) || state.totalPages));
+
+      showToast("جاري تجهيز ملف PDF...");
+      setProgress(5, true);
+
+      let pdf = null;
+      const total = end - start + 1;
+
+      for (let i = 0; i < total; i++) {
+        const p = start + i;
+        const baseImg = await getCleanPageImage(p);
+        const img = new Image();
+        await new Promise((resolve) => {
+          img.onload = resolve;
+          img.src = baseImg;
+        });
+
+        const c = document.createElement("canvas");
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const bubbles = getBubbles(p);
+        bubbles.forEach((b) => drawBubbleOnCanvas(ctx, b, c.width, c.height));
+
+        const pageDataUrl = c.toDataURL("image/jpeg", 0.85);
+        const orientation = c.width > c.height ? "l" : "p";
+        if (!pdf) {
+          pdf = new jsPDF({ orientation, unit: "px", format: [c.width, c.height] });
+        } else {
+          pdf.addPage([c.width, c.height], orientation);
+        }
+        pdf.addImage(pageDataUrl, "JPEG", 0, 0, c.width, c.height);
+
+        c.width = 0;
+        c.height = 0;
+        setProgress(((i + 1) / total) * 100, true);
+      }
+
+      pdf.save("manga_translated.pdf");
+      setProgress(0, false);
+      showToast("تم تحميل ملف PDF المترجم");
+    }
+
+    function createDemoPage() {
+      state.isDemo = true;
+      state.pdfDoc = null;
+      state.totalPages = 1;
+      state.currentPage = 1;
+      state.lruCache.clear();
+      state.pageBubbles.clear();
+
+      const c = document.createElement("canvas");
+      c.width = 640;
+      c.height = 900;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#f9fafb";
+      ctx.fillRect(0, 0, 640, 900);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(40, 420, 560, 420);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(220, 170, 145, 75, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#111827";
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ARE YOU READY?", 220, 178);
+
+      state.demoCanvas = c;
+      el.rangeStart.value = 1;
+      el.rangeEnd.value = 1;
+      renderCurrentPage();
+    }
+
+    el.btnOpenPdf.onclick = () => el.pdfInput.click();
+    el.btnEmptyOpen.onclick = () => el.pdfInput.click();
+    el.btnDemo.onclick = createDemoPage;
+
+    el.pdfInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      state.isDemo = false;
+      state.pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+      state.totalPages = state.pdfDoc.numPages;
+      state.currentPage = 1;
+      state.lruCache.clear();
+      state.pageBubbles.clear();
+      state.selectedBubbleId = null;
+      el.bubbleEditor.style.display = "none";
+      el.rangeStart.value = 1;
+      el.rangeEnd.value = Math.min(state.totalPages, 10);
+      await renderCurrentPage();
+      showToast(`تم فتح الملف (${state.totalPages} صفحة)`);
+    };
+
+    el.btnToggleDrawer.onclick = () => el.drawer.classList.toggle("open");
+    el.btnCloseDrawer.onclick = () => el.drawer.classList.remove("open");
+
+    el.btnPrev.onclick = () => {
+      if (state.currentPage > 1) {
+        state.currentPage--;
+        state.selectedBubbleId = null;
+        el.bubbleEditor.style.display = "none";
+        renderCurrentPage();
+      }
+    };
+
+    el.btnNext.onclick = () => {
+      if (state.currentPage < state.totalPages) {
+        state.currentPage++;
+        state.selectedBubbleId = null;
+        el.bubbleEditor.style.display = "none";
+        renderCurrentPage();
+      }
+    };
+
+    el.btnZoomIn.onclick = () => {
+      state.scale = Math.min(2.0, Number((state.scale + 0.2).toFixed(2)));
+      renderCurrentPage();
+    };
+
+    el.btnZoomOut.onclick = () => {
+      state.scale = Math.max(0.6, Number((state.scale - 0.2).toFixed(2)));
+      renderCurrentPage();
+    };
+
+    el.btnOrig.onclick = () => {
+      state.showOriginal = !state.showOriginal;
+      el.btnOrig.classList.toggle("active-toggle", state.showOriginal);
+      renderCurrentPage();
+    };
+
+    el.btnSaveKey.onclick = () => {
+      state.apiKey = el.apiKeyInput.value.trim();
+      localStorage.setItem("manga_gemini_key", state.apiKey);
+      showToast("تم حفظ المفتاح محلياً");
+    };
+
+    el.btnTranslatePage.onclick = async () => {
+      try {
+        await translatePageWithAI(state.currentPage);
+      } catch (err) {
+        showToast(err?.message || "حدث خطأ أثناء الترجمة");
+      }
+    };
+
+    el.btnBatchTranslate.onclick = async () => {
+      const start = Math.max(1, Math.min(state.totalPages, Number(el.rangeStart.value) || 1));
+      const end = Math.max(start, Math.min(state.totalPages, Number(el.rangeEnd.value) || start));
+      const total = end - start + 1;
+      setProgress(5, true);
+      for (let i = 0; i < total; i++) {
+        try {
+          await translatePageWithAI(start + i);
+        } catch (err) {
+          showToast("توقف عند صفحة " + (start + i) + ": " + (err?.message || ""));
+          break;
+        }
+        setProgress(((i + 1) / total) * 100, true);
+      }
+      setProgress(0, false);
+    };
+
+    el.btnAddBubble.onclick = () => addBubble();
+
+    el.bubbleTextInput.oninput = () => {
+      const b = getBubbles().find((x) => x.id === state.selectedBubbleId);
+      if (b) {
+        b.text = el.bubbleTextInput.value;
+        renderCurrentPage();
+      }
+    };
+
+    el.fontSelect.onchange = () => {
+      const b = getBubbles().find((x) => x.id === state.selectedBubbleId);
+      if (b) b.font = el.fontSelect.value;
+      renderCurrentPage();
+    };
+
+    el.fontSizeInput.oninput = () => {
+      const size = Number(el.fontSizeInput.value) || 18;
+      const b = getBubbles().find((x) => x.id === state.selectedBubbleId);
+      if (b) b.fontSize = size;
+      renderCurrentPage();
+    };
+
+    el.btnAutoCleanBubble.onclick = () => {
+      const b = getBubbles().find((x) => x.id === state.selectedBubbleId);
+      const ctx = el.mainCanvas.getContext("2d");
+      if (b && ctx && el.mainCanvas.width > 0) {
+        b.bg = sampleBorderColor(
+          ctx,
+          b.x * el.mainCanvas.width,
+          b.y * el.mainCanvas.height,
+          b.w * el.mainCanvas.width,
+          b.h * el.mainCanvas.height
+        );
+        renderCurrentPage();
+        showToast("تم مطابقة لون الخلفية تلقائياً");
+      }
+    };
+
+    el.btnDeleteBubble.onclick = () => {
+      const list = getBubbles();
+      const idx = list.findIndex((x) => x.id === state.selectedBubbleId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        state.selectedBubbleId = null;
+        el.bubbleEditor.style.display = "none";
+        renderCurrentPage();
+      }
+    };
+
+    el.btnExportPng.onclick = () => {
+      if (!el.mainCanvas.width) return;
+      const link = document.createElement("a");
+      link.download = `manga_page_${state.currentPage}.png`;
+      link.href = el.mainCanvas.toDataURL("image/png");
+      link.click();
+    };
+
+    el.btnExportPdf.onclick = exportPdf;
+
+    window.addEventListener("resize", () => {
+      if (state.pdfDoc || state.isDemo) {
+        state.lruCache.clear();
+        renderCurrentPage();
+      }
+    });
+  </script>
 </body>
 </html>
